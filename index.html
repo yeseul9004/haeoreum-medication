@@ -11,6 +11,14 @@
 #rosterClasses .class-colored{background:var(--class-bg);color:var(--class-ink);border:1px solid var(--class-accent)}
 #rosterClasses button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:2px;font-weight:800}
 .roster-class-label{color:var(--class-ink)}
+
+/* Mobile date field: prevent native date control from widening its grid track. */
+@media (max-width: 600px) {
+  #requestForm > .grid { grid-template-columns: minmax(0, 1fr); }
+  #requestForm > .grid > div { min-width: 0; }
+  #medDate { display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; -webkit-appearance: none; appearance: none; min-height: 44px; }
+  #medDate::-webkit-date-and-time-value { min-width: 0; text-align: left; }
+}
 </style><script>if(new URLSearchParams(location.search).get("admin")!=="1")document.documentElement.classList.add("parent-only");</script><style>html.parent-only main>.notice,html.parent-only #config,html.parent-only #adminMode,html.parent-only #adminLogin,html.parent-only #guardianMode{display:none!important}</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script></head>
 <body><header><small>해오름유치원</small><h1>투약의뢰서 통합관리</h1><div style="font-size:13px">학부모 신청 · 보건실 접수 · 투약 기록 · 원아 명단 관리</div><div style="font-size:11px;opacity:.85">업데이트 2026.12.02 · 수정 기능 v2</div></header>
 <main><div class="notice"><b>운영 전 필수 안내</b><br>이 시스템은 Supabase 서버에 자료를 저장합니다. 실제 원아의 건강정보를 입력하기 전에 기관의 개인정보 처리 승인·보호자 안내 및 동의를 완료하고, 아래 설정 절차와 권한 점검을 마쳐야 합니다. 학부모는 유치원 발급 승인코드로 로그인하고, 관리자는 별도 이메일 계정으로 로그인합니다. 실제 원아 자료 입력 전에는 RLS 정책과 권한 테스트가 반드시 필요합니다.</div>
